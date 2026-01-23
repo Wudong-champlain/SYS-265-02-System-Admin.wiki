@@ -406,5 +406,5 @@ This lab showed how network management depends on clean DNS, stable IP addressin
 
 ---
 
-**Lab Date:** [Insert Date]  
+**Lab Date:** 1/22/26
 **Completion Status:** ✅ All objectives met
