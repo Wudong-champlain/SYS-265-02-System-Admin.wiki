@@ -1,9 +1,5 @@
 # Network Management Lab - SYS-265
 
-[![Lab](https://img.shields.io/badge/Lab-Network_Management-blue)](https://github.com)
-[![Protocol](https://img.shields.io/badge/Protocol-SNMPv2c-orange)](https://github.com)
-[![OS](https://img.shields.io/badge/OS-Rocky_Linux_%7C_Windows_Server-green)](https://github.com)
-
 > **Author:** Wu  
 > **Domain:** `wu.local`  
 > **Objective:** Configure DNS name resolution, set up SNMP monitoring from `nmon01`, enable SNMP on `web01` and `ad01`, and prove SNMP v2c sends the community string in clear text using a packet capture.
