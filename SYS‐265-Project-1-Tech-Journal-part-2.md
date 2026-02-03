@@ -40,7 +40,7 @@
 - `install.php` wasn't used for this deployment build.
 - The database error was during container warm-up.
 
-## 3.2 – Troubleshooting: Fix Broken Pandora Stack
+### 3.2 – Troubleshooting: Fix Broken Pandora Stack
 
 ### Problem
 
@@ -103,7 +103,7 @@ docker compose up -d
 ```
 
 
-## 3.3 – Confirm Pandora is running
+### 3.3 – Confirm Pandora is running
 
 ### Check containers:
 ```bash
