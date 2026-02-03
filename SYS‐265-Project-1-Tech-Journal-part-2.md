@@ -40,35 +40,93 @@
 - `install.php` wasn't used for this deployment build.
 - The database error was during container warm-up.
 
-### 3.2 Commands used to troubleshoot on nmon01 (and why)
+## 3.2 – Troubleshooting: Fix Broken Pandora Stack
+
+### Problem
+
+The initial Pandora deployment failed because:
+- The Docker image wouldn't pull (incorrect image name)
+- The web UI was not accessible on the expected port
+
+### Fix: Remove the broken stack and replace it with the official working Pandora stack
+
+We shut down and removed the broken deployment, then updated the compose to use a working official image.
+
+### Stop/remove old Pandora stack
+```bash
+cd /opt/pandora
+docker compose down
+docker ps
+```
+
+### Check what image was being used (wrong one)
+```bash
+grep -n "image:" /opt/pandora/docker-compose.yml
+```
+
+### Updated compose file (working)
+
+We changed the image to a working one that pulled successfully:
+
+**Uses** `pandorafms/pandorafms-open-stack-el8:latest`
+
+**Also exposes the web UI using** `8080:80`
+```yaml
+services:
+  pandora:
+    image: pandorafms/pandorafms-open-stack-el8:latest
+    container_name: pandora_fms
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+      - "41121:41121"
+    volumes:
+      - pandora_data:/var/lib/mysql
+      - pandora_conf:/etc/pandora
+      - pandora_console:/var/www/html/pandora_console
+
+volumes:
+  pandora_data:
+  pandora_conf:
+  pandora_console:
+```
+
+### Why we think the old one broke (best guess):
+
+- The first image wouldn't pull, so the container never built right.
+- Also, the final working web access required using port **8080**, which we did not originally use. After switching to the official stack and mapping **8080:80**, Pandora's web UI became reachable.
+
+### Pull and start the new stack:
+```bash
+docker compose pull
+docker compose up -d
+```
+
+
+## 3.3 – Confirm Pandora is running
+
+### Check containers:
 ```bash
 docker ps
 ```
 
-**Why:** confirm containers are up and see port mappings.
+### Check logs:
 ```bash
 docker compose logs --tail=120
 ```
 
-**Why:** check service startup messages (DB readiness, errors, etc.).
+### Check listening ports (important for debugging):
 ```bash
 ss -lntp | egrep ':80|:8080|:41121'
 ```
 
-**Why:** confirm which ports are actually listening.
+### Result:
 
-**Result:** confirmed Pandora console on 8080 and agent/Tentacle on 41121.
+Pandora web UI worked at:
 
-### ✅ Fix / Correct URL
-```
-http://10.0.5.11:8080/pandora_console/
-```
+- `http://10.0.5.11:8080/pandora_console/`
 
-### 3.3 Login success
-
-- **Username:** `admin`
-- **Password:** `pandora`
-
+---
 ### 3.4 Confirm OS + IPs before creating agents
 
 **web01**
