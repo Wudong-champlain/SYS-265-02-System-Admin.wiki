@@ -103,12 +103,11 @@ ls -l /opt/pandora
 cat > /opt/pandora/docker-compose.yml <<'EOF'
 services:
   pandora:
-    image: pandorafms/pandorafms-open:latest
+    image: pandorafms/pandorafms-open-stack-el8:latest
     container_name: pandora_fms
     restart: unless-stopped
     ports:
-      - "80:80"
-      - "8080:8080"
+      - "8080:80"
       - "41121:41121"
     volumes:
       - pandora_data:/var/lib/mysql
