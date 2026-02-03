@@ -97,7 +97,14 @@ ls -l /opt/pandora
 ## Step 5. Create the Docker Compose file
 
 **Why:** Define the Pandora container, ports, and persistent volumes.
+
 **update:** Change form ports: "80:80" to ports: 8080:80
+
+**Why we think the old one broke:** 
+
+The first image wouldn’t pull, so the container never built right.
+Also, the final working web access required using port 8080, which we did not originally use. After switching to the official stack and mapping 8080:80, Pandora’s web UI became reachable.
+
 
 **Command used:**
 ```bash
