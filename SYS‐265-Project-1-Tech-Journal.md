@@ -108,6 +108,7 @@ services:
     restart: unless-stopped
     ports:
       - "80:80"
+      - "8080:8080"
       - "41121:41121"
     volumes:
       - pandora_data:/var/lib/mysql
