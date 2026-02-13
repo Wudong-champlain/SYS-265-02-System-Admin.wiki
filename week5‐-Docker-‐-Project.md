@@ -15,7 +15,6 @@ This project is important because it demonstrates a common real-world architectu
 - [Build and Run Commands](#-build-and-run-commands)
 - [Testing](#-testing)
 - [Useful Management Commands](#-useful-management-commands)
-- [Issue Encountered and Fix](#-issue-encountered-and-fix)
 - [How the project works](#-how-the-project-works)
 - [Real-World Use](#-real-world-use)
 - [Reflection](#-reflection)
