@@ -302,31 +302,6 @@ docker compose down
 
 ---
 
-## 🔧 Issue Encountered and Fix
-
-### Issue:
-
-The web container failed to build because the requirements file had a typo.
-
-**Wrong:**
-```
-psycopg2=binary==2.9.9
-```
-
-**Correct:**
-```
-psycopg2-binary==2.9.9
-```
-
-### Fix:
-```bash
-nano requirements.txt
-docker compose up -d --build
-docker ps
-```
-
----
-
 ## 📊 How the project works
 
 1. A user opens `http://docker01.wu.local:8088`
