@@ -42,7 +42,7 @@ This tech journal is written so a brand-new student can complete the entire lab 
 ### Hosts + IPs
 
 | Host | OS | IP |
-|---|---|---:|---|
+|---|---|---:|
 | controller.wu.local | Ubuntu 24.04 | 10.0.5.90 |
 | ansible1.wu.local | Rocky/RHEL | 10.0.5.91 |
 | ansible2.wu.local | Rocky/RHEL | 10.0.5.92 |
