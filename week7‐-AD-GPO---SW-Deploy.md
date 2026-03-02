@@ -230,7 +230,7 @@ Get-WinEvent -LogName System | Where-Object { $_.ProviderName -eq "Application M
 
 ## 🐍 Included Script: Setup-OU-MoveObjects.ps1
 
-This script creates an OU, lets me select users and computers to move, and can optionally delete an old OU. It also shows available objects to help choose correctly.
+This script creates an OU, lets me select users and computers to move, and can optionally delete an old OU. It also shows available objects to help choose correctly. To make the Script open Notepad and put the script in there and then save it as a .ps1
 
 **Save as:** `Setup-OU-MoveObjects.ps1`
 ```powershell
