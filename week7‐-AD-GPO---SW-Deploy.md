@@ -220,17 +220,52 @@ Event showed PuTTY assignment succeeded.
 On WKS01, I used PowerShell to query the System log for the PuTTY success event.
 ```powershell
 Get-WinEvent -LogName System | Where-Object { $_.ProviderName -eq "Application Management Group Policy" -and $_.Message -match "PuTTY" -and $_.Message -match "succeeded" } | Select-Object -First 1 TimeCreated, ProviderName, Id, LevelDisplayName, Message | Format-List
-```
-
-### Screenshot
-
-<img width="1093" height="286" alt="image" src="https://github.com/user-attachments/assets/b37c0e5b-a2de-4c30-95cd-f6f6ee59b967" />
-
 ---
 
 ## 🐍 Included Script: Setup-OU-MoveObjects.ps1
 
-This script creates an OU, lets me select users and computers to move, and can optionally delete an old OU. It also shows available objects to help choose correctly. To make the Script open Notepad and put the script in there and then save it as a .ps1
+### Create the PowerShell script file (Setup-OU-MoveObjects.ps1)
+
+Before running the script, I created a `.ps1` file on AD01 and saved the code in it.
+
+**1. On AD01** (or from MGMT01 after connecting with `Enter-PSSession ad01-wu`), go to a place to store the script (Documents is fine):
+```powershell
+cd "$env:USERPROFILE\Documents"
+```
+
+**3. Create the script file:**
+```powershell
+New-Item -Path .\Setup-OU-MoveObjects.ps1 -ItemType File -Force
+```
+
+**4. Open the file in Notepad:**
+```powershell
+notepad ".\Setup-OU-MoveObjects.ps1"
+```
+
+**5. Paste the full script code into Notepad.**
+
+**6. Click File → Save, then close Notepad.**
+
+---
+
+### Quick test run (optional)
+
+**1. Allow scripts for this session only:**
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass -Force
+```
+
+**2. Run the script:**
+```powershell
+.\Setup-OU-MoveObjects.ps1
+```
+
+---
+
+### Full Script Code
+
+This script creates (or reuses) an OU, lets me select users and computers to move, and can optionally delete an old OU. It also shows available objects to help choose correctly.
 
 **Save as:** `Setup-OU-MoveObjects.ps1`
 ```powershell
@@ -376,6 +411,7 @@ Get-ADObject -Filter * -SearchBase $targetOUDN |
 
 Write-Host "`n[Done]"
 ```
+
 <img width="652" height="345" alt="image" src="https://github.com/user-attachments/assets/eb04d0f1-9bdd-412e-bf04-6691183d7ea5" />
 
 <img width="616" height="532" alt="image" src="https://github.com/user-attachments/assets/d082f5d1-7898-437e-8cb5-04f493b7b967" />
