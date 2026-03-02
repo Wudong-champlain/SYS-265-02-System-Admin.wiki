@@ -219,7 +219,9 @@ Event showed PuTTY assignment succeeded.
 
 On WKS01, I used PowerShell to query the System log for the PuTTY success event.
 ```powershell
+
 Get-WinEvent -LogName System | Where-Object { $_.ProviderName -eq "Application Management Group Policy" -and $_.Message -match "PuTTY" -and $_.Message -match "succeeded" } | Select-Object -First 1 TimeCreated, ProviderName, Id, LevelDisplayName, Message | Format-List
+
 ---
 
 ## 🐍 Included Script: Setup-OU-MoveObjects.ps1
