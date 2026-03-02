@@ -224,43 +224,43 @@ Get-WinEvent -LogName System | Where-Object { $_.ProviderName -eq "Application M
 
 ## 🐍 Included Script: Setup-OU-MoveObjects.ps1
 
-### Create the PowerShell script file (Setup-OU-MoveObjects.ps1)
+### Setup-OU-MoveObjects.ps1
 
-Before running the script, I created a `.ps1` file on AD01 and saved the code in it.
+Before running the script, I created a `.ps1` file.
 
-**1. On AD01** (or from MGMT01 after connecting with `Enter-PSSession ad01-wu`), go to a place to store the script (Documents is fine):
+#### Step 1: Navigate to Documents folder
+
+**On AD01** (or from MGMT01 after connecting with `Enter-PSSession ad01-wu`):
 ```powershell
 cd "$env:USERPROFILE\Documents"
 ```
 
-**3. Create the script file:**
+#### Step 2: Create the script file
 ```powershell
 New-Item -Path .\Setup-OU-MoveObjects.ps1 -ItemType File -Force
 ```
 
-**4. Open the file in Notepad:**
+#### Step 3: Open the file in Notepad
 ```powershell
 notepad ".\Setup-OU-MoveObjects.ps1"
 ```
 
-**5. Paste the full script code into Notepad.**
+#### Step 4: Paste the full script code into Notepad
 
-**6. Click File → Save, then close Notepad.**
+#### Step 5: Click File → Save, then close Notepad
 
 ---
 
-### Quick test run (optional)
+### Quick test run
 
-**1. Allow scripts for this session only:**
+#### 1. Allow scripts for this session only:
 ```powershell
 Set-ExecutionPolicy -Scope Process Bypass -Force
 ```
 
-**2. Run the script:**
+#### 2. Run the script:
 ```powershell
 .\Setup-OU-MoveObjects.ps1
-```
-
 ---
 
 ### Full Script Code
